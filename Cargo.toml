@@ -1,0 +1,26 @@
+[workspace]
+members = [".", "tools/logo"]
+
+[package]
+name = "questport"
+version = "0.1.0-dev"
+edition = "2024"
+rust-version = "1.85"
+description = "Measure and budget PC-to-Quest ports of VRChat worlds"
+publish = false
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+cast_possible_truncation = "allow"
+cast_precision_loss = "allow"
+cast_sign_loss = "allow"
+module_name_repetitions = "allow"
+doc_markdown = "allow"
